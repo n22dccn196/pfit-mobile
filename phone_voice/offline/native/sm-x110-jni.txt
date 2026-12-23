@@ -1,0 +1,7 @@
+SM-X110 · 2026-12-23 · Android app_process · compact-guided · JNI repack
+Airplane mode off. Local inference only. No UI dispatch.
+finished sec=337.651 peak_kib=286568 rss_kib=91520
+JNI output bytes=22028288
+action click 0.999368
+target 13 0.978664
+c7ec4798cca947f4c8b01228057416cf2be12d44c13507033cd34df69f9d873b  out/lib/arm64-v8a/libdma2b.so

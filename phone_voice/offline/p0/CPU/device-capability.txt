@@ -1,0 +1,20 @@
+Device: TAB_SERIAL SM-X110 Android SDK 36 MT6789/MT8781
+mali
+feature:android.hardware.vulkan.compute
+feature:android.hardware.vulkan.level=1
+feature:android.hardware.vulkan.version=4206592
+feature:android.software.vulkan.deqp.level=132711169
+[
+  {
+    "VK_KHR_shader_float16_int8": {
+      "float16Int8FeaturesKHR": {
+        "shaderFloat16": 1.0,
+        "shaderInt8": 1.0
+      },
+      "shaderFloat16Int8FeaturesKHR": {
+        "shaderFloat16": 0.0,
+        "shaderInt8": 0.0
+      }
+    }
+  }
+]

@@ -1,0 +1,14 @@
+*.log
+*.apk
+*.jks
+*.pem
+*.key
+.env*
+*.bin
+*.onnx
+*.gguf
+*.mp4
+*.png
+*.aar
+__pycache__/
+.venv/

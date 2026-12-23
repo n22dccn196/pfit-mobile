@@ -1,0 +1,10 @@
+alarm_note_compound_01	compound.alarm_note	compound.alarm_note	2026-12-24T07:15|họp với cô Lan
+alarm_note_compound_02	compound.note_alarm	compound.alarm_note	2026-12-23T18:40|đón bé ở trường
+alarm_note_compound_03	alarm.create	compound.alarm_note	2026-12-28T06:30|mua thuốc
+alarm_note_negative_01	compound.alarm_note	-	-
+alarm_note_negative_02	alarm.create	-	-
+alarm_note_negative_03	alarm.create	-	-
+android_action_01	alarm.create	-	-
+android_action_02	app.launch	-	-
+android_action_03	notes.create	notes.create	-
+android_action_negative_01	app.launch	-	-

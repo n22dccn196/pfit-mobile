@@ -1,0 +1,28 @@
+I tokenizers:regex.cpp:40] Registering override fallback regex
+full trial=0 ms=54.887 max_abs=1.16229057e-06
+full trial=1 ms=41.308 max_abs=1.16229057e-06
+I tokenizers:regex.cpp:40] Registering override fallback regex
+sliding trial=0 ms=55.450 max_abs=1.54972076e-06
+sliding trial=1 ms=40.671 max_abs=1.54972076e-06
+I tokenizers:regex.cpp:40] Registering override fallback regex
+vision trial=0 ms=5.767 max_abs=9.53674316e-07
+vision trial=1 ms=2.676 max_abs=9.53674316e-07
+I tokenizers:regex.cpp:40] Registering override fallback regex
+pointer trial=0 ms=2.833 max_abs=2.08616257e-07
+pointer trial=1 ms=0.568 max_abs=2.08616257e-07
+I tokenizers:regex.cpp:40] Registering override fallback regex
+tile trial=0 ms=86.437 max_abs=3.72529030e-07
+tile trial=1 ms=61.921 max_abs=3.72529030e-07
+I tokenizers:regex.cpp:40] Registering override fallback regex
+language_model trial=0 ms=4.265 max_abs=0.00000000
+language_model trial=1 ms=1.608 max_abs=0.00000000
+I tokenizers:regex.cpp:40] Registering override fallback regex
+vision_tower trial=0 ms=2.840 max_abs=5.96046448e-08
+vision_tower trial=1 ms=0.686 max_abs=5.96046448e-08
+pointer ['XnnpackBackend', 'XnnpackBackend'] ['aten::scalar_tensor', 'aten::bitwise_not', 'aten::where']
+tile ['XnnpackBackend', 'XnnpackBackend', 'XnnpackBackend', 'XnnpackBackend'] ['aten::scalar_tensor', 'aten::bitwise_not', 'aten::split_with_sizes_copy', 'aten::expand_copy', 'aten::where']
+full ['XnnpackBackend', 'XnnpackBackend', 'XnnpackBackend', 'XnnpackBackend', 'XnnpackBackend'] ['aten::scalar_tensor', 'aten::bitwise_not', 'aten::split_with_sizes_copy', 'aten::expand_copy', 'aten::unsqueeze_copy', 'aten::where']
+sliding ['XnnpackBackend', 'XnnpackBackend', 'XnnpackBackend', 'XnnpackBackend', 'XnnpackBackend'] ['aten::scalar_tensor', 'aten::bitwise_not', 'aten::split_with_sizes_copy', 'aten::expand_copy', 'aten::unsqueeze_copy', 'aten::where']
+vision ['XnnpackBackend', 'XnnpackBackend', 'XnnpackBackend', 'XnnpackBackend', 'XnnpackBackend'] ['aten::scalar_tensor', 'aten::bitwise_not', 'aten::split_with_sizes_copy', 'aten::expand_copy', 'aten::unsqueeze_copy', 'aten::where']
+language_model ['XnnpackBackend'] []
+vision_tower ['XnnpackBackend'] []

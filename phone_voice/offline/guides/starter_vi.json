@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "language": "vi",
+  "purpose": "Mẫu hướng dẫn tác vụ Android chạy offline; mỗi mẫu cần được điền tham số trước khi lập kế hoạch thao tác.",
+  "global_constraints": {
+    "offline_only": true,
+    "credentials": "Không yêu cầu, thu thập hoặc lưu mật khẩu, mã OTP, token hay thông tin đăng nhập.",
+    "verification_rule": "Chỉ báo hoàn tất khi quan sát được trạng thái cuối trong ứng dụng hoặc giao diện hệ thống.",
+    "uncertainty_rule": "Nếu thiếu tham số bắt buộc, ứng dụng không khả dụng hoặc không xác minh được kết quả, thực hiện các bước độc lập còn khả thi, không ghi lặp và nêu rõ phần chưa hoàn tất.",
+    "offline_limitations": ["Không tra cứu dữ liệu trực tuyến hoặc đồng bộ đám mây.", "Địa chỉ, giờ mở cửa, giao thông và nội dung mới có thể không được cập nhật.", "Thông báo có thể bị trì hoãn bởi chế độ tiết kiệm pin, quyền ứng dụng hoặc thiết lập hệ thống."]
+  },
+  "guides": [
+    {
+      "id": "alarm.create", "category": "báo thức", "title": "Đặt báo thức",
+      "utterances": ["Đặt báo thức lúc {time}", "Báo thức {time} {day_part}"],
+      "slots": {"time": {"type": "time", "required": true}, "day_part": {"type": "enum", "values": ["sáng", "chiều", "tối"], "required": false}, "label": {"type": "string", "required": false}, "repeat_days": {"type": "list", "required": false}},
+      "variants": ["Một lần", "Lặp theo các ngày đã chọn", "Có hoặc không có nhãn"],
+      "steps": ["Mở ứng dụng Đồng hồ", "Chọn Báo thức và tạo báo thức mới", "Nhập giờ, ngày lặp và nhãn nếu được cung cấp", "Lưu báo thức"],
+      "verification": ["Báo thức xuất hiện trong danh sách với giờ và lịch đúng", "Trạng thái bật được hiển thị"],
+      "offline_limitations": ["Không tự suy đoán múi giờ hoặc ngày nếu lời nói mơ hồ", "Âm báo có thể bị ảnh hưởng bởi âm lượng và chế độ Không làm phiền"]
+    },
+    {
+      "id": "reminder.create", "category": "nhắc việc", "title": "Tạo lời nhắc",
+      "utterances": ["Nhắc tôi {text} lúc {time}", "Tạo lời nhắc {text} vào {date}"],
+      "slots": {"text": {"type": "string", "required": true}, "date": {"type": "date", "required": false}, "time": {"type": "time", "required": false}, "app": {"type": "app_name", "required": false}},
+      "variants": ["Nhắc có ngày và giờ", "Nhắc chỉ có ngày", "Dùng ứng dụng ghi chú hoặc nhắc việc có sẵn"],
+      "steps": ["Mở ứng dụng nhắc việc khả dụng", "Tạo mục mới và nhập nội dung nguyên ý", "Đặt ngày giờ nếu được cung cấp", "Lưu mục"],
+      "verification": ["Mục mới hiển thị đúng nội dung và lịch", "Không tuyên bố có thông báo nếu ứng dụng không xác nhận lịch nhắc"],
+      "offline_limitations": ["Không gửi nhắc qua dịch vụ đám mây", "Chức năng nhắc phụ thuộc ứng dụng được cài đặt và quyền thông báo"]
+    },
+    {
+      "id": "notes.create", "category": "ghi chú", "title": "Tạo ghi chú",
+      "utterances": ["Ghi chú {text}", "Tạo ghi chú tên {title} nội dung {text}"],
+      "slots": {"title": {"type": "string", "required": false}, "text": {"type": "string", "required": true}, "app": {"type": "app_name", "required": false}},
+      "variants": ["Có tiêu đề", "Chỉ có nội dung", "Thêm vào ghi chú mới thay vì ghi chú hiện có"],
+      "steps": ["Mở ứng dụng ghi chú khả dụng", "Tạo ghi chú mới", "Nhập tiêu đề nếu có và nội dung", "Lưu hoặc chờ xác nhận tự lưu"],
+      "verification": ["Mở lại hoặc quan sát danh sách để xác nhận ghi chú đã lưu", "Đối chiếu tiêu đề và nội dung"],
+      "offline_limitations": ["Không đảm bảo đồng bộ sang thiết bị khác", "Không tự chọn ghi chú hiện có nếu chưa xác định rõ"]
+    },
+    {
+      "id": "app.launch", "category": "ứng dụng", "title": "Mở ứng dụng",
+      "utterances": ["Mở ứng dụng {app}", "Khởi chạy {app}"],
+      "slots": {"app": {"type": "app_name", "required": true}},
+      "variants": ["Mở ứng dụng đã cài", "Ứng dụng không tìm thấy", "Tên ứng dụng trùng hoặc mơ hồ"],
+      "steps": ["Tìm ứng dụng theo tên", "Mở ứng dụng nếu xác định được duy nhất"],
+      "verification": ["Quan sát màn hình ứng dụng hoặc thông báo không thể mở"],
+      "offline_limitations": ["Không cài ứng dụng hoặc tải nội dung nếu cần mạng", "Không đăng nhập thay người dùng"]
+    },
+    {
+      "id": "route.show", "category": "bản đồ", "title": "Xem tuyến đường",
+      "utterances": ["Chỉ đường từ {origin} đến {destination}", "Mở tuyến đường đến {destination}", "Chỉ đường từ {origin} đến {destination} bằng {mode}"],
+      "slots": {"origin": {"type": "place", "required": false}, "destination": {"type": "place", "required": true}, "mode": {"type": "enum", "values": ["đi bộ", "xe máy", "xe hơi", "xe đạp", "phương tiện công cộng"], "required": false}},
+      "variants": ["Dùng vị trí hiện tại nếu quyền và vị trí có sẵn", "Điểm đi và điểm đến cụ thể", "Chọn phương thức di chuyển"],
+      "steps": ["Mở ứng dụng bản đồ đã cài", "Nhập điểm đi và điểm đến", "Chọn phương thức nếu được nêu", "Hiển thị tuyến đường"],
+      "verification": ["Xác nhận ứng dụng hiển thị đúng điểm đầu, điểm cuối và tuyến"],
+      "offline_limitations": ["Tuyến đường có thể không có chỉ dẫn trực tiếp hoặc dữ liệu giao thông hiện tại", "Không suy đoán vị trí hiện tại khi không có quyền hoặc tín hiệu"]
+    },
+    {
+      "id": "compound.alarm_note", "category": "kết hợp", "title": "Đặt báo thức rồi tạo ghi chú",
+      "utterances": ["Đặt báo thức {time} sáng mai và ghi chú {text}"],
+      "slots": {"time": {"type": "time", "required": true}, "text": {"type": "string", "required": true}},
+      "variants": ["Tính giờ thức dậy bằng giờ đi trừ thời gian chuẩn bị", "Chỉ định giờ trực tiếp"],
+      "steps": ["Xác định ngày giờ tuyệt đối tại địa phương", "Đặt và kiểm tra báo thức", "Tạo và kiểm tra ghi chú"],
+      "verification": ["Kiểm tra đúng ngày giờ và trạng thái bật", "Đối chiếu nội dung ghi chú sau khi mở lại"],
+      "offline_limitations": ["Không thay thời điểm ngoài khả năng ứng dụng bằng giờ gần nhất", "Không ghi lặp khi tiếp tục tác vụ"]
+    },
+    {
+      "id": "compound.note_alarm", "category": "kết hợp", "title": "Ghi chú rồi đặt báo thức",
+      "utterances": ["Ghi chú {text} rồi đặt báo thức lúc {time}"],
+      "slots": {"text": {"type": "string", "required": true}, "time": {"type": "time", "required": true}, "label": {"type": "string", "required": false}},
+      "variants": ["Thực hiện tuần tự qua hai ứng dụng", "Nếu bước đầu lỗi thì báo trạng thái từng bước"],
+      "steps": ["Tạo và xác minh ghi chú", "Mở Đồng hồ, đặt và lưu báo thức", "Xác minh riêng từng kết quả"],
+      "verification": ["Báo rõ ghi chú đã lưu hay chưa", "Báo rõ báo thức đã bật hay chưa"],
+      "offline_limitations": ["Không suy ra lịch lặp hoặc ngày còn thiếu", "Không coi thành công một bước là thành công toàn bộ"]
+    },
+    {
+      "id": "compound.route_note", "category": "kết hợp", "title": "Xem đường đi và ghi lại điểm đến",
+      "utterances": ["Mở đường đến {destination} và ghi chú địa chỉ đó"],
+      "slots": {"destination": {"type": "place", "required": true}, "app": {"type": "app_name", "required": false}},
+      "variants": ["Tra tuyến trước rồi ghi đúng tên điểm đến người dùng cung cấp", "Chỉ ghi địa chỉ đã đối chiếu với kết quả bản đồ"],
+      "steps": ["Hiển thị tuyến đến điểm đích", "Tạo ghi chú chỉ với thông tin đã xác định", "Xác minh tuyến và ghi chú riêng"],
+      "verification": ["Kiểm tra tuyến có đúng điểm đích", "Kiểm tra ghi chú đã lưu và không chứa địa chỉ suy đoán"],
+      "offline_limitations": ["Phân giải địa danh có thể thiếu hoặc cũ khi offline", "Không khẳng định địa chỉ chính xác nếu ứng dụng không cung cấp"]
+    }
+  ]
+}

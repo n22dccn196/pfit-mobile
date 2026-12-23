@@ -1,0 +1,48 @@
+Sony XQ-DQ44 SM8550 SDK 35 ARM64 | compact-guided Q4_0 JNI NEON | n=1 | USB app_process | no UI dispatch | offline mode not tested
+095fcc7a71097b5a81d85cecb765a4d33c4fe9af0334a0da2a12dbbb10a20835  libdma2b.so
+input sec=0.0181229 peak_kib=135036 rss_kib=135036
+vision_tower.layers.0. sec=0.388347 peak_kib=167944 rss_kib=156388
+vision_tower.layers.1. sec=0.742062 peak_kib=172428 rss_kib=155468
+vision_tower.layers.2. sec=1.17119 peak_kib=172428 rss_kib=152580
+vision_tower.layers.3. sec=1.43471 peak_kib=172428 rss_kib=153156
+vision_tower.layers.4. sec=1.92573 peak_kib=172428 rss_kib=152524
+vision_tower.layers.5. sec=2.21481 peak_kib=172428 rss_kib=153228
+vision_tower.layers.6. sec=2.65003 peak_kib=172428 rss_kib=152524
+vision_tower.layers.7. sec=2.90291 peak_kib=172428 rss_kib=153164
+vision_tower.layers.8. sec=3.32121 peak_kib=172428 rss_kib=152588
+vision_tower.layers.9. sec=3.6114 peak_kib=172428 rss_kib=153164
+vision_tower.layers.10. sec=4.09298 peak_kib=172428 rss_kib=152588
+vision_tower.layers.11. sec=4.31801 peak_kib=172428 rss_kib=153164
+vision_tower.layers.12. sec=4.82238 peak_kib=172428 rss_kib=152588
+vision_tower.layers.13. sec=5.07905 peak_kib=172428 rss_kib=153164
+projector sec=5.2321 peak_kib=188552 rss_kib=188552
+language_model.layers.0. sec=8.12833 peak_kib=306128 rss_kib=213116
+language_model.layers.1. sec=10.4022 peak_kib=306128 rss_kib=213116
+language_model.layers.2. sec=14.6485 peak_kib=306128 rss_kib=209556
+language_model.layers.3. sec=16.8569 peak_kib=306128 rss_kib=213012
+language_model.layers.4. sec=19.1047 peak_kib=306128 rss_kib=209556
+language_model.layers.5. sec=21.2681 peak_kib=306128 rss_kib=213012
+language_model.layers.6. sec=25.3676 peak_kib=306128 rss_kib=209556
+language_model.layers.7. sec=27.727 peak_kib=306128 rss_kib=212948
+language_model.layers.8. sec=29.9934 peak_kib=306128 rss_kib=209628
+language_model.layers.9. sec=32.1262 peak_kib=306128 rss_kib=212956
+language_model.layers.10. sec=36.1553 peak_kib=306128 rss_kib=209564
+language_model.layers.11. sec=38.5438 peak_kib=306128 rss_kib=212956
+language_model.layers.12. sec=40.887 peak_kib=306128 rss_kib=209628
+language_model.layers.13. sec=43.1593 peak_kib=306128 rss_kib=212956
+language_model.layers.14. sec=47.4465 peak_kib=306128 rss_kib=209628
+language_model.layers.15. sec=49.8486 peak_kib=306128 rss_kib=212956
+language_model.layers.16. sec=52.1904 peak_kib=306128 rss_kib=209628
+language_model.layers.17. sec=54.4413 peak_kib=306128 rss_kib=212956
+language_model.layers.18. sec=58.72 peak_kib=306128 rss_kib=209628
+language_model.layers.19. sec=60.9609 peak_kib=306128 rss_kib=212956
+language_model.layers.20. sec=63.4591 peak_kib=306128 rss_kib=209628
+language_model.layers.21. sec=65.9143 peak_kib=306128 rss_kib=212956
+language_model.layers.22. sec=70.4344 peak_kib=306128 rss_kib=209628
+language_model.layers.23. sec=73.5959 peak_kib=306128 rss_kib=212956
+finished sec=73.6435 peak_kib=306128 rss_kib=156176
+JNI output bytes=22028288
+action click 0.999357
+target 13 0.97806
+compact-guided: {"correct": {"action": true, "geometry": true, "target": true}, "input_tokens": {"dma": 2689, "match": true, "native": 2689}, "probability": {"action": [0.9993570254741958, 0.9993107478254318], "geometry": [null, null], "target": [0.9780600523916845, 0.9812653132069177]}, "values": {"action": ["click", "click"], "geometry": [{"x": 1028, "y": 614}, {"x": 1028, "y": 614}], "target": [13, 13]}}
+64f5d6d316fa561967af4dcc74298a9c887f63e5e8208c0e3f88ea6a88bafa4f  last.hidden

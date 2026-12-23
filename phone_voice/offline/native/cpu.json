@@ -1,0 +1,66 @@
+{
+  "compact-guided": {
+    "tokens": 2689,
+    "elements": 48,
+    "action": "click",
+    "probability": 0.9993107478254318,
+    "element": {
+      "id": 13,
+      "label": "Toggle selection",
+      "probability": 0.9812653132069177
+    },
+    "json_action": {
+      "action_type": "click",
+      "x": 1028,
+      "y": 614
+    }
+  },
+  "guided": {
+    "tokens": 5439,
+    "elements": 48,
+    "action": "click",
+    "probability": 0.9994600091952195,
+    "element": {
+      "id": 13,
+      "label": "Toggle selection",
+      "probability": 0.9876873778379199
+    },
+    "json_action": {
+      "action_type": "click",
+      "x": 1028,
+      "y": 614
+    }
+  },
+  "compact-goal": {
+    "tokens": 2675,
+    "elements": 48,
+    "action": "click",
+    "probability": 0.9333449839091351,
+    "element": {
+      "id": 13,
+      "label": "Toggle selection",
+      "probability": 0.6593046048498801
+    },
+    "json_action": {
+      "action_type": "click",
+      "x": 1028,
+      "y": 614
+    }
+  },
+  "goal": {
+    "tokens": 5425,
+    "elements": 48,
+    "action": "click",
+    "probability": 0.928401600582906,
+    "element": {
+      "id": 13,
+      "label": "Toggle selection",
+      "probability": 0.6927246529838905
+    },
+    "json_action": {
+      "action_type": "click",
+      "x": 1028,
+      "y": 614
+    }
+  }
+}

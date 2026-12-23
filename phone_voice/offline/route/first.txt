@@ -1,0 +1,19 @@
+expected llm retrieval consensus embed_ms llm_ms request
+A A A A 226.314 1655.56 Mở đồng hồ
+A B D D 389.186 1750.26 Cho mình vào ứng dụng xem giờ
+A C D D 400.451 1806.73 bat ung dung dong ho giup toi
+A B A D 301.377 1792.93 Khởi chạy Đồng hồ đi
+B B B B 314.849 1811.77 Xem danh sách báo thức
+B B B B 347.909 1889.99 Mở phần báo thức giúp mình
+B C B D 416.026 1958.64 Cho tôi xem các giờ báo đã đặt
+B C D D 268.431 1844.95 mo bao thuc
+C C C C 384.013 1932.44 Tính 12 nhân 7
+C C C C 382.682 1937.54 8 x 9 bằng bao nhiêu
+C C C C 382.991 1953.52 Nhân 15 với 4
+C C C C 508.7 2065.71 giup toi tinh 16 * 2
+D A D D 277.754 1856.16 Đừng mở đồng hồ
+D C D D 383.0 1967.84 Xóa báo thức lúc 7 giờ
+D B D D 418.811 1991.11 Mở đồng hồ rồi đặt báo thức mới
+D C D D 347.167 1949.75 Tính 8 cộng 9
+D C D D 260.842 1888.2 Mở thư viện ảnh
+D A D D 265.882 1894.58 Làm lại đi

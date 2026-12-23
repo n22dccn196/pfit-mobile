@@ -1,0 +1,49 @@
+1dd34eed6f87a098aec1ccd274a63f83f74869c6042a9c80cede97f196da8005  out/p0/GPU/libdma2b.so
+a5173709b6d6b1628b87fe8196ce5a40a8e03659c5c279d17a605b0a2897b281  out/p0/GPU/vk.hidden
+input sec=0.040526 peak_kib=135364 rss_kib=135364
+Adreno (TM) 740
+vision_tower.layers.0. sec=0.445451 peak_kib=203004 rss_kib=189392
+vision_tower.layers.1. sec=0.898809 peak_kib=204896 rss_kib=188580
+vision_tower.layers.2. sec=1.48946 peak_kib=204896 rss_kib=187748
+vision_tower.layers.3. sec=1.78259 peak_kib=204896 rss_kib=188324
+vision_tower.layers.4. sec=2.24935 peak_kib=204896 rss_kib=187752
+vision_tower.layers.5. sec=2.62409 peak_kib=204896 rss_kib=188328
+vision_tower.layers.6. sec=3.19042 peak_kib=204896 rss_kib=187752
+vision_tower.layers.7. sec=3.48168 peak_kib=204896 rss_kib=188328
+vision_tower.layers.8. sec=3.92225 peak_kib=204896 rss_kib=187752
+vision_tower.layers.9. sec=4.26963 peak_kib=204896 rss_kib=188328
+vision_tower.layers.10. sec=4.81117 peak_kib=204896 rss_kib=187688
+vision_tower.layers.11. sec=5.13635 peak_kib=204896 rss_kib=188392
+vision_tower.layers.12. sec=5.56879 peak_kib=204896 rss_kib=187688
+vision_tower.layers.13. sec=6.01372 peak_kib=204896 rss_kib=188328
+projector sec=6.18435 peak_kib=223424 rss_kib=223424
+language_model.layers.0. sec=8.63361 peak_kib=406464 rss_kib=324928
+language_model.layers.1. sec=10.8549 peak_kib=406464 rss_kib=324864
+language_model.layers.2. sec=14.8294 peak_kib=406464 rss_kib=321672
+language_model.layers.3. sec=17.0475 peak_kib=406464 rss_kib=325064
+language_model.layers.4. sec=19.3095 peak_kib=406464 rss_kib=321752
+language_model.layers.5. sec=21.5414 peak_kib=406464 rss_kib=325080
+language_model.layers.6. sec=25.579 peak_kib=406464 rss_kib=321756
+language_model.layers.7. sec=27.8325 peak_kib=406464 rss_kib=325084
+language_model.layers.8. sec=30.0267 peak_kib=406464 rss_kib=321692
+language_model.layers.9. sec=32.3512 peak_kib=406464 rss_kib=325148
+language_model.layers.10. sec=36.6608 peak_kib=406464 rss_kib=321756
+language_model.layers.11. sec=39.2225 peak_kib=406464 rss_kib=325084
+language_model.layers.12. sec=41.7954 peak_kib=406464 rss_kib=321692
+language_model.layers.13. sec=44.0751 peak_kib=406464 rss_kib=325148
+language_model.layers.14. sec=48.1994 peak_kib=406464 rss_kib=321692
+language_model.layers.15. sec=50.4318 peak_kib=406464 rss_kib=325148
+language_model.layers.16. sec=52.8931 peak_kib=406464 rss_kib=321692
+language_model.layers.17. sec=55.2852 peak_kib=406464 rss_kib=325148
+language_model.layers.18. sec=59.4647 peak_kib=406464 rss_kib=321692
+language_model.layers.19. sec=61.67 peak_kib=406464 rss_kib=325148
+language_model.layers.20. sec=63.9667 peak_kib=406464 rss_kib=321756
+language_model.layers.21. sec=66.3358 peak_kib=406464 rss_kib=325084
+language_model.layers.22. sec=70.504 peak_kib=406464 rss_kib=321692
+language_model.layers.23. sec=73.039 peak_kib=406464 rss_kib=325148
+Vulkan Q4_0 calls=1115 seconds=46.6389
+finished sec=73.0797 peak_kib=406464 rss_kib=268304
+JNI output bytes=22028288
+action click 0.999368
+target 13 0.978416
+compact-guided: {"correct": {"action": true, "geometry": true, "target": true}, "input_tokens": {"dma": 2689, "match": true, "native": 2689}, "probability": {"action": [0.9993682699649504, 0.9993107478254318], "geometry": [null, null], "target": [0.9784164677108634, 0.9812653132069177]}, "values": {"action": ["click", "click"], "geometry": [{"x": 1028, "y": 614}, {"x": 1028, "y": 614}], "target": [13, 13]}}

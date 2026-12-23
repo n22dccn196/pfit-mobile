@@ -1,0 +1,48 @@
+input sec=0.0330388 peak_kib=14620 rss_kib=14620
+vision_tower.layers.0. sec=0.603782 peak_kib=43116 rss_kib=36956
+vision_tower.layers.1. sec=1.1474 peak_kib=46756 rss_kib=46756
+vision_tower.layers.2. sec=4.02143 peak_kib=46756 rss_kib=46116
+vision_tower.layers.3. sec=4.53753 peak_kib=46756 rss_kib=46628
+vision_tower.layers.4. sec=7.38222 peak_kib=46756 rss_kib=46180
+vision_tower.layers.5. sec=7.89482 peak_kib=46756 rss_kib=46724
+vision_tower.layers.6. sec=10.7073 peak_kib=46756 rss_kib=46148
+vision_tower.layers.7. sec=11.1696 peak_kib=46788 rss_kib=46788
+vision_tower.layers.8. sec=13.9707 peak_kib=46788 rss_kib=46244
+vision_tower.layers.9. sec=14.4982 peak_kib=46788 rss_kib=46692
+vision_tower.layers.10. sec=17.3992 peak_kib=46788 rss_kib=46084
+vision_tower.layers.11. sec=17.964 peak_kib=46820 rss_kib=46820
+vision_tower.layers.12. sec=20.7962 peak_kib=46820 rss_kib=46148
+vision_tower.layers.13. sec=21.3057 peak_kib=46820 rss_kib=46756
+projector sec=21.8251 peak_kib=79616 rss_kib=79616
+language_model.layers.0. sec=28.4735 peak_kib=187176 rss_kib=127036
+language_model.layers.1. sec=35.0654 peak_kib=187176 rss_kib=141776
+language_model.layers.2. sec=62.7632 peak_kib=187176 rss_kib=167480
+language_model.layers.3. sec=69.5507 peak_kib=187176 rss_kib=141740
+language_model.layers.4. sec=77.0827 peak_kib=187176 rss_kib=167432
+language_model.layers.5. sec=83.7736 peak_kib=187176 rss_kib=141656
+language_model.layers.6. sec=112.486 peak_kib=187176 rss_kib=167376
+language_model.layers.7. sec=119.093 peak_kib=187176 rss_kib=141452
+language_model.layers.8. sec=125.543 peak_kib=187176 rss_kib=167356
+language_model.layers.9. sec=130.939 peak_kib=187176 rss_kib=141612
+language_model.layers.10. sec=160.201 peak_kib=187176 rss_kib=167276
+language_model.layers.11. sec=167.054 peak_kib=187176 rss_kib=141628
+language_model.layers.12. sec=174.956 peak_kib=187176 rss_kib=167296
+language_model.layers.13. sec=181.542 peak_kib=187176 rss_kib=141496
+language_model.layers.14. sec=208.813 peak_kib=187176 rss_kib=167244
+language_model.layers.15. sec=215.512 peak_kib=187176 rss_kib=141472
+language_model.layers.16. sec=223.529 peak_kib=187176 rss_kib=167156
+language_model.layers.17. sec=230.288 peak_kib=187176 rss_kib=141396
+language_model.layers.18. sec=257.368 peak_kib=187176 rss_kib=167280
+language_model.layers.19. sec=263.995 peak_kib=187176 rss_kib=141500
+language_model.layers.20. sec=271.473 peak_kib=187176 rss_kib=167332
+language_model.layers.21. sec=278.022 peak_kib=187176 rss_kib=141560
+language_model.layers.22. sec=305.028 peak_kib=187176 rss_kib=167356
+language_model.layers.23. sec=311.83 peak_kib=187176 rss_kib=141588
+finished sec=311.86 peak_kib=187176 rss_kib=57808
+action click 0.999371
+target 13 0.978355
+exit=0
+airplane_mode_on=1
+Active default network: none
+RTNETLINK answers: Network is unreachable
+compact-guided: {"correct": {"action": true, "geometry": true, "target": true}, "input_tokens": {"dma": 2689, "match": true, "native": 2689}, "probability": {"action": [0.9993705054598582, 0.9993107478254318], "geometry": [null, null], "target": [0.9783550672769701, 0.9812653132069177]}, "values": {"action": ["click", "click"], "geometry": [{"x": 1028, "y": 614}, {"x": 1028, "y": 614}], "target": [13, 13]}}

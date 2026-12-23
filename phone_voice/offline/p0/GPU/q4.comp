@@ -1,0 +1,44 @@
+#version 450
+layout(local_size_x=8,local_size_y=8) in;
+layout(binding=0,std430) buffer Data {uint data[];};
+layout(push_constant) uniform Args { uint n, rows, cols, w, y; } p;
+shared vec4 X[256];
+shared vec4 W[256];
+uint halfWord(uint h) {
+    return (data[p.w+h/2] >> ((h%2)*16)) & 65535u;
+}
+void main(){
+    uint u=gl_LocalInvocationID.x, v=gl_LocalInvocationID.y;
+    uint r=gl_WorkGroupID.x*32, b=gl_WorkGroupID.y*32;
+    vec4 a=vec4(0), c=a, e=a, g=a;
+    for(uint k=0;k<p.cols;k+=32){
+        for(uint i=0;i<4;i++){
+            uint j=v+8*i;
+            uint pos=(b+j)*p.cols+k+4*u;
+            X[j*8+u]=b+j<p.n ? uintBitsToFloat(uvec4(data[pos],data[pos+1],data[pos+2],data[pos+3])) : vec4(0);
+            uint h=((r+j)*(p.cols/32)+k/32)*9;
+            float scale=unpackHalf2x16(halfWord(h)).x;
+            uint z=h+1+(u%4)*2;
+            uint bits=(halfWord(z)|(halfWord(z+1)<<16))>>((u/4)*4);
+            W[j*8+u]=(vec4((uvec4(bits)>>uvec4(0,8,16,24))&15u)-8.0)*scale;
+        }
+        barrier();
+        for(uint i=0;i<8;i++){
+            vec4 q=X[32*v+i], t=X[32*v+8+i], s=X[32*v+16+i], f=X[32*v+24+i];
+            vec4 l=W[32*u+i], m=W[32*u+8+i], o=W[32*u+16+i], z=W[32*u+24+i];
+            a+=vec4(dot(q,l),dot(q,m),dot(q,o),dot(q,z));
+            c+=vec4(dot(t,l),dot(t,m),dot(t,o),dot(t,z));
+            e+=vec4(dot(s,l),dot(s,m),dot(s,o),dot(s,z));
+            g+=vec4(dot(f,l),dot(f,m),dot(f,o),dot(f,z));
+        }
+        barrier();
+    }
+    for(uint i=0;i<4;i++){
+        uint row=b+4*v+i;
+        if(row<p.n){
+            uint pos=p.y+row*p.rows+r+4*u;
+            uvec4 val=floatBitsToUint(i==0?a:i==1?c:i==2?e:g);
+            for(uint j=0;j<4;j++) data[pos+j]=val[j];
+        }
+    }
+}
