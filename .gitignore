@@ -12,3 +12,8 @@
 *.aar
 __pycache__/
 .venv/
+
+*.safetensors
+*.pte
+*.tar.zst*
+*.apk.idsig

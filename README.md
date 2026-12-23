@@ -1,47 +1,36 @@
-# E07 Voice · PFIT Mobile
+# PFIT Mobile Dev
 
-PFIT Mobile là trợ lý giọng nói tiếng Việt dùng ZipFormer và DMA để thao tác trên Android. Bản thử nghiệm gồm ứng dụng Android ARM64 `vn.e07.voice` và cầu nối Python. **Tạm dừng nghiệm thu Sony.** Đọc [bàn giao](HANDOFF.md) trước khi chạy trên thiết bị. Các README con ghi lại từng giai đoạn, có thể mô tả phiên bản cũ.
+Bản phát triển Android chạy **DMA-2B Q4_0 trên CPU của điện thoại**. Không cần máy chủ DMA, tài khoản hay API key để chạy mẫu. LLM là phần tùy chọn độc lập.
 
-## Tải mã nguồn
+## Thử trên điện thoại
+
+1. Dùng Android 14 trở lên, ARM64 hỗ trợ FP16 và dot product. Dành ít nhất 2,5 GB trống cho bản tải về và bản sao trong ứng dụng. Xem [giấy phép mô hình](model/LICENSE), [nguồn](model/NOTICE.md) và [thay đổi](model/CHANGES.md).
+2. Tải [PFIT-Mobile-Dev.apk](https://github.com/n22dccn196/pfit-mobile/releases/download/dma-v1/PFIT-Mobile-Dev.apk) và [weights.bin](https://github.com/n22dccn196/pfit-mobile/releases/download/dma-v1/weights.bin) về điện thoại. Đối chiếu [SHA-256](model/SHA256SUMS) trước khi cài APK. Gói `vn.e07.voice.dev` cài riêng, không thay ứng dụng đang dùng.
+3. Mở PFIT Mobile Dev, nhấn **Chọn weights.bin** rồi chọn tệp vừa tải. Ứng dụng kiểm tra kích thước và SHA-256 trước khi lưu vào thư mục riêng. Có thể xóa bản trong Downloads sau khi nạp thành công.
+4. Tắt Wi-Fi và dữ liệu di động rồi bấm **Chạy DMA trên CPU**. Mẫu mô phỏng yêu cầu “Mở Chrome” trên màn hình có bốn biểu tượng. Kết quả tham chiếu là `click → 2`. Ứng dụng hiển thị dự đoán và thời gian. Mẫu chưa điều khiển ứng dụng thật.
+
+## LLM tùy chọn
+
+Nhập URL HTTPS đầy đủ của API tương thích Chat Completions, tên model, API key của bạn và câu hỏi. Bấm **Gửi câu hỏi tới LLM**. Chỉ dùng endpoint bạn tin cậy. Khóa ở bộ nhớ của màn hình hiện tại, không được ghi vào Git, APK hay tệp cấu hình. Câu hỏi gửi tới dịch vụ có thể phát sinh phí. Kết quả LLM hiện hiển thị riêng, chưa nối thành vòng lặp lập kế hoạch cho DMA.
+
+## Phát triển
 
 ```bash
 git clone https://github.com/n22dccn196/pfit-mobile.git
-cd pfit-mobile
+cd pfit-mobile/phone_voice
+bash build.sh
 ```
 
-## Kiểm tra trên Linux
+Dùng Linux x86_64, Git, curl, tar, zstd, JDK 21, Android SDK 34, Android NDK r27c, CMake và Ninja. Đưa aapt, zipalign, apksigner và d8 vào PATH. Đặt ANDROID_NDK_HOME tới thư mục NDK. ANDROID_JAR mặc định là `$HOME/Android/Sdk/platforms/android-34/android.jar`. Bản build tải mẫu đã băm và llama.cpp b6000. APK tạo tại `out/PFIT-Mobile-Dev.apk`. Khóa thử tự sinh trong private/, không dùng để phát hành sản phẩm.
 
-Phần Python dùng [runtime bên ngoài của Google](https://api.github.com/repositories/1333399642) theo giấy phép Apache-2.0. PFIT đọc tên gói từ pyproject.toml của phiên bản đã ghim.
+| Từ thư mục phone_voice | Mục đích |
+|---|---|
+| `bash dev/fetch.sh phone` | Tải APK và weights.bin vào out/download |
+| `bash dev/fetch.sh q4` | Giải nén trọng số và index đã kiểm tra vào out/native |
+| `bash dev/check-host.sh` | Sau khi build và tải Q4, chạy cùng lõi C++ và decoder Java trên Linux có g++ |
+| `bash dev/fetch.sh original` | Ghép sáu phần và xác minh model.safetensors |
+| `bash dev/fetch.sh ffn` | Lấy các phép thử một lớp FFN, không nạp vào app |
+| `bash dev/prepare.sh pack` | Dùng uv và Python để chuyển checkpoint gốc sang Q4_0 |
+| `bash dev/prepare.sh sample` | Tái tạo bộ tensor từ màn hình tổng hợp |
 
-Cần Git, Bash, curl, Python 3.12+, JDK 21 và uv. Chạy từ gốc repo, chọn thư mục runtime chưa tồn tại hoặc dùng bản đã có đúng revision.
-
-```bash
-export PFIT_RUNTIME_DIR="$PWD/../pfit-runtime"
-runtime_url=$(curl -fsSL https://api.github.com/repositories/1333399642 | python3 -c 'import json,sys; print(json.load(sys.stdin)["clone_url"])')
-git clone "$runtime_url" "$PFIT_RUNTIME_DIR"
-git -C "$PFIT_RUNTIME_DIR" checkout --detach 351ca8422f7b5b54e80a9c1ce03a222e02415b6b
-(cd "$PFIT_RUNTIME_DIR" && uv sync --frozen)
-bash phone_voice/check.sh
-```
-
-Kiểm tra nhanh không cần runtime bằng `(cd phone_voice && python3 -m unittest discover -v)`. Bài kiểm tra DMA cần môi trường riêng do dma.sh tạo. Không thêm đối số live, decoder hoặc device khi chỉ kiểm thử trên máy tính.
-
-## Tạo APK thử nghiệm
-
-1. Cài Android SDK platform 34, NDK r27c cho Linux x86_64, CMake, Ninja, curl, unzip, tar, bzip2 và OpenSSL. Đưa aapt, zipalign và apksigner vào PATH. Đặt ANDROID_NDK_HOME và ANDROID_JAR nếu dùng đường dẫn khác mặc định trong build.sh và offline/native/android.sh.
-2. Trong phone_voice, tải ggml từ bản llama.cpp b6000 và build với địa chỉ IPv4 riêng của máy chạy bridge.
-
-```bash
-cd phone_voice
-mkdir -p out/route
-git clone --depth 1 --branch b6000 https://github.com/ggml-org/llama.cpp.git out/route/llama.cpp-b6000
-VOICE_IP="${BRIDGE_IPV4:?Đặt BRIDGE_IPV4 trước}" bash build.sh
-```
-
-dependencies.sh kiểm SHA-256 của ZipFormer tiếng Việt, Silero VAD, sherpa-onnx, Kotlin và R8. APK ở out/E07.apk chứa token của bridge. Giữ kín APK, private/ và out/. Khóa demo tự sinh có mật khẩu mặc định, chỉ dùng thử nội bộ. Khóa mới không cập nhật đè được bản cài ký bằng khóa khác. Không gỡ ứng dụng đang có dữ liệu.
-
-## Tài liệu
-
-- [Cầu nối, quyền và cách chạy](phone_voice/README.md) · [kịch bản tiếng Việt](phone_voice/DEMO_VI.md)
-- [Thí nghiệm offline](phone_voice/offline/README.md) · [JNI](phone_voice/offline/native/INTEGRATION.md) · [QNN](phone_voice/offline/htp/README.md)
-- [Mã nguồn mobile_use được trích theo MIT](mobile_use/LICENSE). Kiểm tra quyền phân phối riêng của mô hình, SDK và mã nội bộ trước khi chia sẻ rộng hơn.
+Xem [bàn giao](HANDOFF.md) và [tất cả tệp phát hành](https://github.com/n22dccn196/pfit-mobile/releases/tag/dma-v1). Không cần cài Python hoặc chạy dịch vụ trên máy tính để dùng APK đã build.

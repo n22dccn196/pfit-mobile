@@ -2,6 +2,7 @@
 """Export the tokenizer and fixed rotary tables needed by the phone DMA input builder."""
 from pathlib import Path
 import shutil
+import sys
 import struct
 
 ROOT = Path(__file__).resolve().parent
@@ -20,8 +21,11 @@ def main():
     shutil.copy2(OUT / "dma" / "tokenizer.json", DEST / "tokenizer.json")
     # The three rotary pairs follow the n-token ids, n-token mask-group ids,
     # and h*w*1536 patch floats in the fixture input format.
-    src = OUT / "live" / "compact-guided.input"
+    source = OUT / ("sample" if "--sample" in sys.argv else "live")
+    src = source / "compact-guided.input"
     n, state, h, w = ints(src, 4)
+    if (h, w) != (46, 20) or n <= 0:
+        raise ValueError(f"expected 46x20 patches and positive token count, got {h}x{w}, {n}")
     header = 16 + 8 * n + 4 * h * w * 1536
     with src.open("rb") as f:
         f.seek(header)
@@ -33,7 +37,7 @@ def main():
                 raise ValueError(f"truncated rotary table: {name}")
             (DEST / name).write_bytes(data)
     # Keep the two-question candidate layout for the current output head.
-    shutil.copy2(OUT / "live" / "compact-guided.head", DEST / "candidate-head.bin")
+    shutil.copy2(source / "compact-guided.head", DEST / "candidate-head.bin")
     print("exported", ", ".join(sorted(p.name for p in DEST.iterdir())))
 
 

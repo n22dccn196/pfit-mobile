@@ -1,29 +1,32 @@
-# Bàn giao kỹ thuật ngày 23/12/2026
+# PFIT Mobile Dev · Bàn giao
 
-## Phạm vi và quyết định
+## Phạm vi
 
-Nguồn phone_voice từ ai-backend tại 8f14885587c4dc261e55666da6c5a8820c90d520. Đây là bản tách riêng, đã thay số sê-ri bằng biến mẫu, thêm hai báo cáo trong docs, qnn_probe.cpp và phần mobile_use mà dma.sh cần. Script dma.sh dùng nguồn trong repo và PFIT_RUNTIME_DIR. Không chuyển lịch sử dự án mẹ.
+Bản phát triển tập trung vào suy luận cục bộ trên Android. Bản tích hợp cũ còn ở [commit a224ebd](https://github.com/n22dccn196/pfit-mobile/tree/a224ebdc88c96a3ca35ec7b97274cd37db983d09). Giữ các nghiên cứu dưới phone_voice/offline để tham khảo. Hướng dẫn cũ về bridge, Tab A9 và Sony chỉ mô tả thí nghiệm trước đây. Không cần chạy chúng để thử bản Dev.
 
-Đích là một ứng dụng, một dịch vụ Agent. Chạm để nói tiếng Việt qua ZipFormer, tự kết thúc câu. Khi có mạng, LLM trên RTX 3060 Ti lập kế hoạch. DMA-2B trên điện thoại quyết định thao tác qua Android native và Trợ năng. Kho chỉ dẫn hỗ trợ khi mất kết nối LLM. Không huấn luyện thêm. Tách mục tiêu này khỏi chế độ DMA qua server hiện có. Giữ Stop và Take Over. Sau khi người dùng tiếp quản, không coi thao tác của họ là xác nhận hoàn thành.
+## Luồng thực thi
 
-## Trạng thái kiểm chứng
+- [DevActivity](phone_voice/dev/DevActivity.java) nhập weights.bin qua trình chọn tệp Android, từ chối sai kích thước hoặc SHA-256 và thay tệp bằng thao tác nguyên tử. Dữ liệu ứng dụng bị xóa khi gỡ cài đặt. Bản này không yêu cầu Trợ năng, micro, danh sách ứng dụng hoặc quyền quản lý tệp.
+- [DmaRuntime](phone_voice/offline/native/DmaRuntime.java) chạy một tác vụ nền. [JNI](phone_voice/offline/native/jni.cpp) gọi [probe.cpp](phone_voice/offline/native/probe.cpp) qua libdma2b.so. Mô hình dùng mmap và ggml. [DmaDecoder](phone_voice/offline/live/DmaDecoder.java) chấm điểm hai nhóm ứng viên từ trạng thái ẩn. Chỉ số mục tiêu bắt đầu từ 1.
+- [Mẫu](phone_voice/offline/live/sample.py) tạo ảnh 320 × 736 cho bốn biểu tượng. [fixture.py](phone_voice/offline/native/fixture.py) tạo 894 token, 46 × 20 hàng ảnh, 1.536 số thực mỗi hàng. APK đóng gói index, input và head. Trọng số đầy đủ nạp sau khi cài.
+- API LLM chỉ được gọi khi người dùng bấm gửi. Mã không theo chuyển hướng HTTP, không tự đính kèm màn hình hoặc kết quả DMA. Không có khóa dùng chung.
 
-- check.sh trả mã 0 trên Linux với checkout runtime sạch tại revision trong README và .venv có sẵn. Python chạy 38 bài, bỏ qua một bài cần PHONE_MODE=dma. Bộ DMA chạy riêng 13 bài đạt, bộ Plan 20 bài đạt. Các kiểm tra Java, Pro và replay trong script hoàn tất. Đã build và kiểm chữ ký APK thử nghiệm PFIT Mobile 0.3.36 (39) với JDK 21, NDK r27c, bộ phụ thuộc tải sẵn và địa chỉ loopback. Chưa tạo lại môi trường Python từ đầu hoặc cài bản này lên thiết bị.
-- Xem phone_voice/offline/p0/CPU/sony-xq-dq44.txt và GPU/sony-vk.txt. Sony XQ-DQ44 chạy một mẫu compact-guided CPU khoảng 73,64 giây, Vulkan khoảng 73,08 giây. Một mẫu chưa chứng minh GPU nhanh hơn. Lần mở Chrome từ Home trước đây còn dùng máy tính chuẩn bị đầu vào, giải mã và chạm qua ADB. Chưa nghiệm thu tự chạy offline. NPU chưa có bằng chứng chạy suy luận.
-- Tạm dừng thử trên Sony cho đến khi chủ dự án mở lại. Không tự cài APK, đổi quyền hoặc khởi động lại máy.
+## Trọng số
 
-## Tiếp tục theo thứ tự
+Nguồn [DMA-2B](https://huggingface.co/tuanhqv123/DMA-2B/tree/7f86675c93237388ca070d0d2b73cc78e3f5d12b) dựa trên Liquid AI d1-2B. Đọc [giấy phép](model/LICENSE), đặc biệt mục 4 và 5. Giữ nguyên thông báo khi chuyển giao. Bản gốc 3.836.417.920 byte được chia sau khi nén zstd. Các tệp tải qua dev/fetch.sh đều được kiểm SHA-256 trước khi dùng.
 
-1. Từ gốc repo chạy `git switch -c work/offline`, `git apply --check integration.patch`, rồi `git apply integration.patch` để lấy phần dở của PhoneService.java và offline/live/DmaInput.java. Patch chưa biên dịch. Bổ sung DmaBpe và DmaInput vào danh sách javac của build.sh khi tích hợp. Kiểm thử 46 × 20 = 920 hàng đặc trưng, mỗi hàng 1536 float, gộp thành 230 token ảnh. Đối chiếu BPE, prompt, RoPE và ánh xạ nhãn với Python trên dữ liệu giả.
-2. Xem phone_voice/offline/et/README.md và offline/native/README.md để chuẩn bị DMA-2B và trọng số Q4_0. export_assets.py cần out/dma/tokenizer.json, out/live/compact-guided.input và compact-guided.head. Tạo lại bằng mẫu công khai hoặc giả lập, kiểm tra kích thước trước khi dùng. Không đóng gói dữ liệu màn hình thật. Xác minh sao chép out/assets/dma vào thư mục chạy, bao gồm candidate-head.bin. Build APK thông thường chưa đủ để có mô hình offline.
-3. Kiểm tra launcher Sony, chỉ số đích bắt đầu từ 1, đúng ứng dụng tiền cảnh và kết quả ghi. Hủy kết quả đến muộn khi màn hình đổi, Stop hoặc Take Over. Chạy lại check.sh và build từ thư mục sạch.
-4. Tách thử nghiệm HTP tại offline/htp. Thử toán tử lượng tử hóa với CPU fallback tắt, lưu bằng chứng backend thực thi và so với CPU cùng fixture. File qnn_probe.cpp là bản thử.
-5. Khi được phép, bắt đầu từ Home, bật máy bay và xác minh Wi-Fi đã tắt. Nói “Mở Chrome”, kiểm tra đúng ứng dụng mà không nhờ PC hoặc server. Sau đó quay tiếng Việt từng tác vụ có kết quả xác minh được, ví dụ đặt báo thức 06 giờ 35 ngày mai và tạo lịch họp 14 giờ đến 14 giờ 45 thứ Hai tới. Để chỉ đường trực tuyến ở nhóm có mạng.
+- weights.bin 1.081.935.872 byte là bản Q4_0 đầy đủ kèm các tensor nhỏ FP32. Bản .tar.zst chứa cùng trọng số, index và thông báo. Hai bản CPU trong kho thí nghiệm trùng từng byte.
+- FFN4, FFN8, FFN16 và ba tệp .pte dùng đo một lớp. Không phải checkpoint chạy toàn mạng. Chưa có checkpoint đầy đủ 8 bit hoặc 16 bit khác ngoài bản gốc trong nguồn bàn giao.
+- Khi tự chuyển đổi, cần thêm uv, Internet lần đầu và dung lượng cho PyTorch, nguồn và kết quả. dev/prepare.sh kiểm 40 tệp theo [danh sách băm](phone_voice/offline/et/source.sha256). Công cụ Python chạy mã mô hình đã ghim. Để tránh tải lại checkpoint, chạy dev/fetch.sh original trước. Không ghi đè tệp người dùng trong private/ hoặc đưa ảnh thật lên Git.
 
-## Bàn giao vận hành
+## Nghiệm thu và công việc tiếp theo
 
-Người nhận cần quyền đọc repo, SDK, nguồn mô hình hợp lệ và thông tin endpoint do quản trị viên cấp riêng. Xem phone_voice/dma_trial/README.md trước khi cấu hình private/dma.env. Không lưu token, khóa ký, bản ghi giọng nói, ảnh màn hình hay tệp mô hình trong Git. Bản bàn giao không chứa các tệp này. Đổi khóa ký phải có kế hoạch bảo toàn dữ liệu. Chỉ thử trên thiết bị và tài khoản thử nghiệm vì chế độ liên tục có thể thực thi nhiều thao tác.
+Trên Linux, bản Q4 đi qua 24 lớp ngôn ngữ và trả về click, mục 2 với mẫu đóng gói. Đã build APK ARM64 và xác minh chữ ký. Đây là một phép thử chức năng. Chưa xác nhận thời gian và bộ nhớ trên điện thoại cho bản Dev, chưa gọi LLM bằng khóa thật. Nghiệm thu Sony đang tạm dừng.
 
-## Kỹ năng gợi ý
+1. Khi có thiết bị được phép thử, làm theo README, thử tệp sai, khởi động lại app, chạy mẫu hai lần khi ngắt mạng. Ghi model máy, phiên bản Android, thời gian, bộ nhớ và kết quả.
+2. Để phát triển đầu vào động, đối chiếu mã thử DmaImage, DmaBpe và DmaInput với mẫu Python. DmaInput cũ còn phụ thuộc đường dẫn fixture, cần xử lý 920 hàng ảnh thành 230 token. Các lớp này chưa được dùng trong bản Dev.
+3. Nếu tích hợp thao tác Android, xác minh màn hình và mục tiêu trước khi thực hiện. Kiểm tra kết quả thực tế và loại bỏ phản hồi muộn khi người dùng tiếp quản.
 
-Nếu dùng Codex, gọi $diagnosing-bugs để tái hiện sai lệch tensor và $handoff để cập nhật kết quả khi đổi người phụ trách.
+## Kiểm tra tái lập
+
+Đã ghép model.safetensors từ sáu phần và so khớp SHA-256. Trong môi trường Python 3.12 mới, dev/prepare.sh pack tái tạo đúng weights.bin và index. dev/prepare.sh sample tái tạo đúng compact-guided.input và compact-guided.head theo dev/sample.sha256. Kiểm tra trên CPU Linux dùng dữ liệu tổng hợp và bộ giải mã Java, mất khoảng 28 giây trong một lượt. Không suy rộng sang hiệu năng điện thoại.

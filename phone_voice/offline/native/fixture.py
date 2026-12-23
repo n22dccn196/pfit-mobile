@@ -63,9 +63,10 @@ def slots(model, ids, mask, last, state, question, row, pointer=None, **media):
 
 if __name__ == "__main__":
     replay = "--decode" in sys.argv
-    live = "--sony-home" in sys.argv
+    sample = "--sample" in sys.argv
+    live = sample or "--sony-home" in sys.argv
     if live:
-        base = Path("out/live")
+        base = Path("out/sample" if sample else "out/live")
     case = base / "home.json" if live else root / "examples/ac_test_ep27_step1.json"
     ex = json.loads(case.read_text())
     model = AutoModel.from_pretrained(
